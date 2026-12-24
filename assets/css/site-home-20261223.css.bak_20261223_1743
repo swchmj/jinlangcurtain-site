@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Jinlang homepage modules added 2026-12-23
+   - .v5-factory : proof-of-process factory floor band (3 real photographs)
+   - .v5-expo    : exhibition wall (9 supplied show photographs, 2006-2025)
+   Palette, typography and radii follow site-v3.css: #0D0D0F / #141416 /
+   #F5F5F7 / #B4B4BC / #F37021, shared .v2-display / .v2-kicker / .v2-link.
+   Loaded after site-v3.css (see site_common.head()).
+   ========================================================================== */
+
+/* ---------- Factory floor -------------------------------------------------- */
+body.site .v2-home .v5-factory {
+  padding: 116px 0 124px;
+  color: #F5F5F7;
+  background-color: #0D0D0F;
+  background-image: radial-gradient(1000px 460px at 92% 0%, rgba(243, 112, 33, .065), transparent 65%);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+body.site .v2-home .v5-factory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, .86fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 52px;
+}
+body.site .v2-home .v5-factory-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: clamp(220px, 23.2vw, 330px) clamp(165px, 16.2vw, 230px);
+  gap: 16px;
+}
+body.site .v2-home .v5-fphoto {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: #141416;
+}
+body.site .v2-home .v5-fphoto--wide { grid-column: 1 / -1; }
+body.site .v2-home .v5-fphoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+body.site .v2-home .v5-fphoto--tall img { object-position: center 35%; }
+body.site .v2-home .v5-fphoto:hover img { transform: scale(1.035); }
+body.site .v2-home .v5-fcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 44px 18px 14px;
+  color: #F5F5F7;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .115em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .82) 100%);
+  pointer-events: none;
+}
+body.site .v2-home .v5-fcaption-dot {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #F37021;
+  box-shadow: 0 0 0 3px rgba(243, 112, 33, .18);
+}
+body.site .v2-home .v5-factory-story { padding-top: 2px; min-width: 0; }
+body.site .v2-home .v5-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+body.site .v2-home .v5-step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 14px;
+  padding: 20px 0 21px;
+  border-bottom: 1px solid rgba(255, 255, 255, .11);
+}
+body.site .v2-home .v5-step-num {
+  padding-top: 3px;
+  color: #F37021;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+body.site .v2-home .v5-step-title {
+  margin: 0 0 6px;
+  color: #F5F5F7;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .075em;
+}
+body.site .v2-home .v5-step-text {
+  margin: 0;
+  color: #B4B4BC;
+  font-size: 14px;
+  line-height: 1.64;
+}
+body.site .v2-home .v5-fine {
+  margin: 18px 0 0;
+  padding-left: 13px;
+  border-left: 2px solid rgba(243, 112, 33, .6);
+  color: #8E8E93;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* ---------- Exhibition wall ------------------------------------------------ */
+body.site .v2-home .v5-expo {
+  padding: 116px 0 128px;
+  color: #F5F5F7;
+  background-color: #0D0D0F;
+  background-image: radial-gradient(1100px 520px at 8% 100%, rgba(243, 112, 33, .055), transparent 64%);
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+body.site .v2-home .v5-expo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 52px;
+}
+body.site .v2-home .v5-expo-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  color: #F5F5F7;
+  text-decoration: none;
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  transition: border-color .24s ease, box-shadow .24s ease, transform .24s ease;
+}
+body.site .v2-home a.v5-expo-card--link:hover {
+  border-color: rgba(243, 112, 33, .64);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .38);
+  transform: translateY(-2px);
+}
+body.site .v2-home .v5-expo-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #050506;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+body.site .v2-home .v5-expo-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+body.site .v2-home a.v5-expo-card--link:hover .v5-expo-media img { transform: scale(1.05); }
+body.site .v2-home .v5-expo-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 16px 18px 17px;
+}
+body.site .v2-home .v5-expo-year {
+  flex: none;
+  padding-right: 12px;
+  color: #F37021;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  font-variant-numeric: tabular-nums;
+  border-right: 1px solid rgba(255, 255, 255, .14);
+}
+body.site .v2-home .v5-expo-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #F5F5F7;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+body.site .v2-home .v5-expo-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  color: #F37021;
+}
+body.site .v2-home .v5-expo-go svg { width: 17px; height: 17px; }
+
+/* ---------- Responsive ----------------------------------------------------- */
+@media (max-width: 1080px) {
+  body.site .v2-home .v5-factory,
+  body.site .v2-home .v5-expo { padding: 88px 0 96px; }
+  body.site .v2-home .v5-factory-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 42px;
+  }
+  body.site .v2-home .v5-factory-gallery {
+    grid-template-rows: clamp(190px, 29vw, 320px) clamp(140px, 20vw, 220px);
+  }
+  body.site .v2-home .v5-expo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 42px;
+  }
+}
+@media (max-width: 760px) {
+  body.site .v2-home .v5-factory,
+  body.site .v2-home .v5-expo { padding: 70px 0 78px; }
+  body.site .v2-home .v5-factory-grid { gap: 26px; margin-top: 34px; }
+  body.site .v2-home .v5-factory-gallery {
+    grid-template-rows: 214px 156px;
+    gap: 12px;
+  }
+  body.site .v2-home .v5-fcaption {
+    padding: 32px 13px 10px;
+    font-size: 10px;
+    letter-spacing: .085em;
+  }
+  body.site .v2-home .v5-step { padding: 16px 0 17px; }
+  body.site .v2-home .v5-expo-grid { gap: 14px; margin-top: 34px; }
+  body.site .v2-home .v5-expo-foot { gap: 9px; min-height: 56px; padding: 13px 14px 14px; }
+  body.site .v2-home .v5-expo-year { padding-right: 9px; font-size: 12px; }
+  body.site .v2-home .v5-expo-label { font-size: 12.5px; line-height: 1.42; }
+}
+@media (max-width: 560px) {
+  body.site .v2-home .v5-expo-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.site .v2-home .v5-fphoto img,
+  body.site .v2-home .v5-expo-media img,
+  body.site .v2-home .v5-expo-card { transition: none; }
+  body.site .v2-home .v5-fphoto:hover img,
+  body.site .v2-home a.v5-expo-card--link:hover .v5-expo-media img { transform: none; }
+}
+
+/* ---------- Image slot badges (site-imgslots.js) --------------------------- */
+.imgslt-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 50px;
+  height: 22px;
+  padding: 0 7px;
+  color: #141414;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  background: #F37021;
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

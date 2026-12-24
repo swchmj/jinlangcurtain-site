@@ -1,0 +1,106 @@
+/* Jinlang motion layer — progressive enhancement, no third-party motion library.
+   Reference study: R+T Asia (Swiper/fullPage/CountUp) informs restraint, not code reuse.
+   Rules here keep the homepage calm: one-time reveals + carousel fades + hover feedback.
+   Continuous ambient loops are intentionally disabled; the visual stays in the brand palette. */
+
+/* 1) No-JS baseline: every hero message is readable in normal flow.
+      The carousel chrome only makes sense once the native JS has marked the page. */
+body:not(.rt-js) .rt-hero-stage {
+  height: auto;
+  display: grid;
+}
+
+body:not(.rt-js) .rt-slide {
+  position: relative;
+  inset: auto;
+  display: grid;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+  padding: 30px 24px 28px;
+}
+
+body:not(.rt-js) .rt-slide + .rt-slide {
+  border-top: 1px solid rgba(243, 112, 33, 0.18);
+}
+
+body:not(.rt-js) .rt-hero-arrow,
+body:not(.rt-js) .rt-hero-meta {
+  display: none;
+}
+
+body:not(.rt-js) .rt-hero-tiles-wrap {
+  position: static;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin: 0 auto 34px;
+  padding: 0 24px;
+}
+
+body:not(.rt-js) .rt-hero-lines {
+  opacity: 0.35;
+}
+
+body:not(.rt-js) .rt-slide-media {
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 2) No-JS and reduced-motion: no copy ever starts at opacity 0.
+      rt-motion is added only when IntersectionObserver exists and the user allows motion. */
+body:not(.rt-motion) .rt-slide.is-active .rt-slide-copy > * {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* 3) Ambient decoration is static. No pulsing, spinning, floating or morphing loops. */
+.rt-hero-glow,
+.rt-hero-ring::before,
+.rt-slide.is-active .rt-slide-media img,
+.rt-about-blob,
+.rt-about-ring,
+.rt-partners-spot {
+  animation: none;
+}
+
+.rt-play::before {
+  animation: none;
+  opacity: 0.55;
+  transform: none;
+}
+
+/* 4) Smooth anchor scrolling only for users who have not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 5) Explicit reduce-motion contract, including CSS-only states. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rt-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rt-slide.is-active .rt-slide-copy > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

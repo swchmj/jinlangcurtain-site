@@ -1,0 +1,134 @@
+/* Image-slot badges for the Jinlang website (2026-12-23).
+ * Every content <img> registered in _tools/site_imgslots.py receives a
+ * data-slot="IMG-nn" attribute at build time. This script renders that ID
+ * as a small orange label at the top-left corner of the image on screen.
+ * - Does not alter image layout (the badge is absolutely positioned).
+ * - Re-tracks the image on resize, load, and when slides / reveal states
+ *   change class or aria-hidden attributes.
+ * - No dependencies; works with the site's strict script-src 'self' CSP.
+ */
+(function () {
+  'use strict';
+
+  var TAG = 'imgslt-tag';
+  var items = [];
+  var rafId = 0;
+
+  function nearestPositionedHost(img) {
+    var imgPos = window.getComputedStyle(img).position;
+    if (imgPos === 'absolute' || imgPos === 'fixed') {
+      // Its containing block is an ancestor (offsetParent), never force the
+      // image's parent to relative: that would move the image itself.
+      return img.offsetParent || img.parentElement;
+    }
+    var parent = img.parentElement;
+    if (!parent) return null;
+    var pos = window.getComputedStyle(parent).position;
+    if (pos === 'static') {
+      parent.style.position = 'relative';
+    }
+    return parent;
+  }
+
+  function addBadge(img) {
+    var slot = img.getAttribute('data-slot');
+    if (!slot) return null;
+    var host = nearestPositionedHost(img);
+    if (!host) return null;
+    var badge = document.createElement('span');
+    badge.className = TAG;
+    badge.setAttribute('data-for', slot);
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = slot;
+    // Hosts with overflow hidden must not clip a badge sitting at 8px inset;
+    // 8px inset is inside the image so any clipping is intentional.
+    host.appendChild(badge);
+    return { img: img, host: host, badge: badge };
+  }
+
+  function place(item) {
+    var img = item.img;
+    var host = item.host;
+    var badge = item.badge;
+    if (!img.isConnected || !host.isConnected) {
+      badge.style.display = 'none';
+      return;
+    }
+    var ir = img.getBoundingClientRect();
+    if (ir.width < 2 || ir.height < 2) {
+      badge.style.display = 'none';
+      return;
+    }
+    var hr = host.getBoundingClientRect();
+    var x = ir.left - hr.left - host.clientLeft + host.scrollLeft + 8;
+    var y = ir.top - hr.top - host.clientTop + host.scrollTop + 8;
+    // Keep the label inside the visible photo area even for tiny images.
+    var maxX = host.clientWidth - badge.offsetWidth - 6;
+    var maxY = host.clientHeight - badge.offsetHeight - 6;
+    if (maxX < 4) maxX = 4;
+    if (maxY < 4) maxY = 4;
+    if (x > maxX) x = maxX;
+    if (y > maxY) y = maxY;
+    if (x < 6) x = 6;
+    if (y < 6) y = 6;
+    badge.style.display = '';
+    badge.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  }
+
+  function placeAll() {
+    rafId = 0;
+    for (var i = 0; i < items.length; i++) place(items[i]);
+  }
+
+  function schedule() {
+    if (rafId) return;
+    rafId = window.requestAnimationFrame(placeAll);
+  }
+
+  function init() {
+    var imgs = document.querySelectorAll('img[data-slot]');
+    for (var i = 0; i < imgs.length; i++) {
+      var item = addBadge(imgs[i]);
+      if (!item) continue;
+      items.push(item);
+      imgs[i].addEventListener('load', schedule);
+      imgs[i].addEventListener('error', schedule);
+    }
+    placeAll();
+
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('load', schedule);
+    window.addEventListener('orientationchange', schedule);
+
+    if (typeof ResizeObserver === 'function') {
+      var ro = new ResizeObserver(schedule);
+      for (var j = 0; j < items.length; j++) {
+        ro.observe(items[j].img);
+        ro.observe(items[j].host);
+      }
+    }
+
+    if (typeof MutationObserver === 'function') {
+      var mo = new MutationObserver(function (mutations) {
+        for (var k = 0; k < mutations.length; k++) {
+          // Ignore our own inline style updates on badges (prevents a loop).
+          var t = mutations[k].target;
+          if (t && t.nodeType === 1 && t.classList && t.classList.contains(TAG)) continue;
+          schedule();
+          return;
+        }
+      });
+      mo.observe(document.documentElement, {
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style', 'hidden', 'aria-hidden']
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Jinlang v2 — inner-page bridge (loaded last).
+   The v2 masthead is orange + ink on every page. The home page runs on warm
+   paper; interior pages keep the darker track-editorial skin.
+   ========================================================================== */
+
+/* v2 home owns its paper stage; interior pages inherit the dark stage. */
+body.site { background: #0b0807; }
+body.site .v2-home { background: #f4ede4; color: var(--v2-ink); }
+
+/* Form and editorial cards in interior pages sit on ink: keep their type
+   warm-white and their outlines visible even when a base rule resets links. */
+@media (min-width: 1081px) {
+  body.site .form-shell,
+  body.site .form-card,
+  body.site .form-panel {
+    color: #f5ece2;
+  }
+  body.site .form-shell label,
+  body.site .form-shell .field-label,
+  body.site .form-shell legend {
+    color: #f5ece2;
+  }
+  body.site .form-shell input,
+  body.site .form-shell select,
+  body.site .form-shell textarea {
+    color: #fff7ed;
+    caret-color: #ff9257;
+  }
+  body.site .form-shell input::placeholder,
+  body.site .form-shell textarea::placeholder {
+    color: #bda999;
+    opacity: 1;
+  }
+  body.site .form-shell input,
+  body.site .form-shell select,
+  body.site .form-shell textarea {
+    background-color: #1c1410;
+    border-color: #4f3b30;
+  }
+  body.site .form-shell select option { background: #1c1410; color: #fff7ed; }
+
+  /* CTA bands: orange plate with a dark primary action (the old skin's ink
+     button), plus an outlined companion that remains readable on orange. */
+  body.site .cta-band .btn--dark { background: #1b0d05; border-color: #1b0d05; color: #fff7ed; }
+  body.site .cta-band .btn--dark:hover { background: #fff8ef; border-color: #fff8ef; color: #1b0d05; }
+  body.site .cta-band .btn--ghost { color: #2a1205; border-color: rgba(42, 18, 5, .52); background: transparent; }
+  body.site .cta-band .btn--ghost:hover { background: #1b0d05; border-color: #1b0d05; color: #fff7ed; }
+}
+
+/* At small viewports the v2 paper must also wrap the home stage explicitly. */
+@media (max-width: 1080px) {
+  body.site .v2-home { background: #f4ede4; color: var(--v2-ink); }
+}

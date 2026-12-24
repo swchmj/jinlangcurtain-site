@@ -1,0 +1,200 @@
+/* ==========================================================================
+   site-rtfx.css — R+T-style motion & interaction layer (2026-12-24)
+   Loaded last in <head> (after site-home-20261223.css).
+   Everything continuous is gated behind prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+/* 0. Image-slot review toggle (site-imgslots.js) --------------------------- */
+#imgslt-toggle {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: 1px solid rgba(243, 112, 33, .75);
+  border-radius: 999px;
+  background: #17130f;
+  color: #ffd9bd;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .01em;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .45);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+#imgslt-toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F37021;
+  box-shadow: 0 0 0 3px rgba(243, 112, 33, .25);
+}
+#imgslt-toggle[aria-pressed="false"] {
+  border-color: rgba(255, 255, 255, .22);
+  color: #bdb6ae;
+}
+#imgslt-toggle[aria-pressed="false"]::before {
+  background: #6f6861;
+  box-shadow: none;
+}
+#imgslt-toggle:hover {
+  background: #241b14;
+  border-color: #f37021;
+  color: #fff1e4;
+}
+
+/* 1. Metal gradient shimmer sweep ------------------------------------------
+   Same 4-stop warm metal family the client approved, but with a moving
+   highlight so the gradient reads as brushed metal rather than paint. */
+@media (prefers-reduced-motion: no-preference) {
+  body.site .v2-home .v2-hero-title .v2-hl,
+  body.site .v2-cta h2 em,
+  body.site .page-hero h1 .hl {
+    background-image: linear-gradient(100deg,
+      #FF8E3C 0%, #F37021 14%, #FFD2A6 27%, #FFF3E6 36%, #FFD2A6 45%,
+      #F37021 60%, #FF8E3C 76%, #B84208 100%);
+    background-size: 300% 100%;
+    background-position: 100% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rtfx-shimmer 6.2s linear infinite;
+  }
+  @keyframes rtfx-shimmer {
+    0%   { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* 2. Ambient warm light orbiting the hero photo (R+T "breathe" feel). */
+  body.site .v2-hero-slide.is-active .v2-hero-media::after {
+    content: "";
+    position: absolute;
+    right: 4%;
+    top: 12%;
+    width: 46vw;
+    height: 46vw;
+    max-width: 660px;
+    max-height: 660px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+      rgba(255, 168, 96, .30) 0%,
+      rgba(243, 112, 33, .14) 38%,
+      rgba(243, 112, 33, 0) 70%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: rtfx-orbit 13s ease-in-out infinite alternate;
+  }
+  @keyframes rtfx-orbit {
+    0%   { transform: translate3d(-5%, -3%, 0) scale(.9);  opacity: .55; }
+    100% { transform: translate3d(5%, 4%, 0) scale(1.12);   opacity: 1; }
+  }
+
+  /* 3. Scroll cue: breathing line + soft bobbing. */
+  body.site .v2-scroll-hint i {
+    animation: rtfx-cue 1.9s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  @keyframes rtfx-cue {
+    0%, 100% { transform: translateY(-3px) scaleY(.72); opacity: .45; }
+    50%      { transform: translateY(5px) scaleY(1);    opacity: 1; }
+  }
+
+  /* 4. Hero primary CTA: pulse of orange light. */
+  body.site .v2-hero-actions .v2-btn--orange {
+    animation: rtfx-pulse 3.4s ease-in-out infinite;
+  }
+  @keyframes rtfx-pulse {
+    0%, 100% { box-shadow: 0 10px 26px rgba(243, 112, 33, .2); }
+    50%      { box-shadow: 0 14px 40px rgba(243, 112, 33, .5); }
+  }
+
+  /* 5. Inner pages: warm light pulse on the CTA band buttons. */
+  body.site .cta-band .v2-btn--orange {
+    animation: rtfx-pulse 3.8s ease-in-out infinite;
+  }
+}
+
+/* 6. FullPage-like section snapping (home, desktop). Proximity only, so long
+   sections still scroll normally; it just settles on section tops. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html.rtfx-home {
+    scroll-snap-type: y proximity;
+  }
+  html.rtfx-home .v2-home > section {
+    scroll-snap-align: start;
+  }
+}
+
+/* 7. Section rail (built by site-rtfx.js on the home page) ----------------- */
+.rtfx-dots {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 9px;
+  border-radius: 999px;
+  background: rgba(12, 10, 9, .62);
+  border: 1px solid rgba(255, 255, 255, .10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .35);
+}
+.rtfx-dots a {
+  position: relative;
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .26);
+  transition: background .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.rtfx-dots a:hover {
+  background: rgba(255, 255, 255, .72);
+}
+.rtfx-dots a.is-active {
+  background: #F37021;
+  box-shadow: 0 0 0 4px rgba(243, 112, 33, .22);
+  transform: scale(1.18);
+}
+.rtfx-dots a::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #171310;
+  color: #f4e9df;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.rtfx-dots a:hover::after,
+.rtfx-dots a:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+@media (max-width: 1180px) {
+  .rtfx-dots { display: none; }
+}
+
+/* 8. Chinese edition keeps the same motion but no uppercase tracking. */
+.zh-edition .rtfx-dots a::after { text-transform: none; letter-spacing: 0; }
