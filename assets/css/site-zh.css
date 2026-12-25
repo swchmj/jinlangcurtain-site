@@ -1,0 +1,162 @@
+/* ==========================================================================
+   JINLANG — 中文版（zh-CN）字体与排版
+   Apple PingFang SC first for Han glyphs on Apple devices; Noto Sans SC /
+   Microsoft YaHei cover Windows without bundling a proprietary Apple font.
+   Latin words and model codes use the bundled Inter, so brand strings keep
+   their original voice while Chinese copy reads natively.
+   Loaded only on lang="zh-CN" pages (see site_common.head).
+   ========================================================================== */
+
+html[lang="zh-CN"] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Inter has no CJK glyphs: Latin stays Inter, Han falls through to PingFang SC
+   (macOS / iOS / iPadOS), then Noto Sans SC and finally Microsoft YaHei. */
+body.zh-edition {
+  font-family: "InterVar", "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+  letter-spacing: .01em;
+  font-kerning: normal;
+  text-autospace: normal;
+}
+
+body.zh-edition :where(h1, h2, h3, h4, h5, h6, p, a, button, input, textarea, select, label,
+  li, span, strong, em, small, summary, dt, dd, figcaption, div) {
+  font-family: inherit;
+}
+
+/* Chinese display type: PingFang Semibold rather than a synthesized heavy;
+   large Han characters need airier tracking and a taller line box. */
+body.zh-edition .v2-home .v2-hero-title {
+  font-size: clamp(46px, 5.75vw, 86px);
+  line-height: 1.17;
+  letter-spacing: .005em;
+  font-weight: 600;
+  text-transform: none;
+}
+
+body.zh-edition .v2-home .v2-hero-lead {
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: .02em;
+  max-width: 545px;
+}
+
+body.zh-edition .v2-home .v2-hero-eyebrow {
+  font-size: 12.5px;
+  letter-spacing: .18em;
+  font-weight: 600;
+}
+
+body.zh-edition .v2-home .v2-display {
+  font-size: clamp(32px, 3.55vw, 52px);
+  line-height: 1.26;
+  letter-spacing: .005em;
+  font-weight: 600;
+  text-transform: none;
+}
+
+body.zh-edition .v2-home .v2-display em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+body.zh-edition .v2-home .v2-cta .v2-display {
+  font-size: clamp(34px, 3.9vw, 56px);
+  line-height: 1.24;
+}
+
+body.zh-edition .v2-home .v2-lead,
+body.zh-edition .v2-home .v2-text {
+  font-size: 15.5px;
+  line-height: 1.95;
+  letter-spacing: .015em;
+}
+
+body.zh-edition .v2-home .v2-kicker {
+  font-size: 11.5px;
+  letter-spacing: .18em;
+  font-weight: 600;
+}
+
+body.zh-edition .v2-home .v2-btn {
+  font-size: 13px;
+  letter-spacing: .08em;
+  font-weight: 600;
+  text-transform: none;
+}
+
+body.zh-edition .v2-home .v2-link {
+  font-size: 12.5px;
+  letter-spacing: .07em;
+  font-weight: 600;
+}
+
+body.zh-edition .v2-home .v2-sys-title {
+  font-size: clamp(22px, 1.85vw, 28px);
+  line-height: 1.35;
+  letter-spacing: .01em;
+  font-weight: 600;
+}
+
+body.zh-edition .v2-home .v2-sys-desc,
+body.zh-edition .v2-home .v2-sys-models {
+  line-height: 1.75;
+  letter-spacing: .01em;
+}
+
+body.zh-edition .v2-home .v2-sys-more,
+body.zh-edition .v2-home .v2-sys-ct {
+  letter-spacing: .08em;
+  font-size: 11.5px;
+}
+
+body.zh-edition .v2-home .v2-pillar h3,
+body.zh-edition .v2-home .v2-ethos-item h3,
+body.zh-edition .v2-home .v2-note-title {
+  line-height: 1.45;
+  letter-spacing: .015em;
+}
+
+body.zh-edition .v2-home .v2-pillar p,
+body.zh-edition .v2-home .v2-ethos-item p,
+body.zh-edition .v2-home .v2-note-sum,
+body.zh-edition .v2-home .v2-cta-side p {
+  line-height: 1.85;
+  letter-spacing: .012em;
+}
+
+body.zh-edition .v2-home .v5-step-title,
+body.zh-edition .v2-home .v5-fine,
+body.zh-edition .v2-home .v5-step-text {
+  line-height: 1.8;
+  letter-spacing: .01em;
+}
+
+body.zh-edition .v2-home .v2-metric p {
+  line-height: 1.75;
+  letter-spacing: .012em;
+}
+
+body.zh-edition .v2-home .v2-hero-tab .v2-tab-label {
+  letter-spacing: .1em;
+}
+
+/* Footer: the Chinese address line is already shown natively; hide the
+   duplicated Latin address, keep registered legal names as written. */
+body.zh-edition .v2-footer-cn-en {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body.zh-edition .v2-home .v2-hero-title {
+    font-size: clamp(38px, 10.6vw, 52px);
+    line-height: 1.2;
+  }
+  body.zh-edition .v2-home .v2-display {
+    font-size: clamp(27px, 7.6vw, 38px);
+    line-height: 1.3;
+  }
+}
